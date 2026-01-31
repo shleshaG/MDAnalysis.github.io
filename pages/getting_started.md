@@ -50,4 +50,18 @@ MDAnalysis]({{ site.baseurl }}/pages/learning_MDAnalysis) to explore
 tutorials and documentation.
 
 If you have questions, visit our [Community]({{ site.baseurl }}/pages/community) page to learn about available discussion channels. Happy coding!
+## Minimal Python example
 
+Below is a minimal example demonstrating a basic MDAnalysis workflow.
+
+```python
+import MDAnalysis as mda
+
+# Load a topology and trajectory
+u = mda.Universe("topology.pdb", "trajectory.xtc")
+
+# Select protein atoms
+protein = u.select_atoms("protein")
+
+print(f"Number of atoms: {protein.n_atoms}")
+print(protein.positions[:5])
